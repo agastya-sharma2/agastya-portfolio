@@ -13,7 +13,6 @@ import {
   ChevronUp,
   MonitorSmartphone,
   Music,
-  Box,
   Footprints,
   HouseWifi,
   Circle,
