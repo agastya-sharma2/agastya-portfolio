@@ -31,9 +31,8 @@ import list from "./assets/todolist.png"
 
 const PROFILE = {
   name: "Agastya",
-  role: "Student Developer",
-  tagline: "Python • Cybersecurity • Linux",
-  bio: "I'm a highschool student who loves building useful tools, exploring cybersecurity, and understanding the fundementals of how operating systems work. Whether it's coding a new script or tinkering with hardware, I'm always eager to learn.",
+  tagline: "Student Software Developer",
+  bio: "A high school student passionate about software development, Linux, and cybersecurity. I enjoy building projects that help me understand how technology works from the ground up. Whether I'm writing a new script or tinkering with hardware, I'm always eager to learn something new.",
   email: "agastya_sharma@iCloud.com",
   github: "https://github.com/agastya-sharma2",
   discord: "https://discord.com/users/1522437359621115914",
@@ -43,7 +42,6 @@ const PROFILE = {
 
 const NAV_LINKS = [
   { name: "Home", id: "home" },
-  { name: "About", id: "about" },
   { name: "Skills", id: "skills" },
   { name: "Projects", id: "projects" },
   { name: "Focus", id: "focus" },
@@ -71,53 +69,53 @@ const SKILLS = [
 ];
 
 const PROJECTS = [
-  {
-    title: "Let Me Guess Your Word",
-    description: "A simple algorithm that uses information theory and entropy to guess a word of your choice.",
-    learned: "Gained an understanding of information theory and math functions and how they can be used to predict something.",
-    tech: ["Python"],
-    github: null,
-    demo: null,
-    image: wordguesser
-  },
-  {
-    title: "Posture Corrector",
-    description: "An AI that takes a picture of you while you're working away to help spot incorrect posture.",
-    learned: "Learned how devices communicate over a local network and how image processing works.",
-    tech: ["Python", "OpenCV", "Droid Cam"],
-    github: null,
-    demo: null,
-    image: posture
-  },
-  {
+    {
     title: "Smart Todo List",
-    description: "A web task manager targeted to those who have too much to do. It helps decide what to do and when to do it.",
-    learned: "Explored working with JSON files, developing algorithms, and working with Flask for web development.",
+    description: "A web task manager targeted to those who have too much to do. It helps prioritize your tasks in an efficient way.",
+    learned: "Learned how to work with JSON data, develop prioritization algorithms, and build web applications with Flask.",
     tech: ["Python", "JSON", "Flask"],
     github: "https://github.com/agastya-sharma2/Smart-Todo-List",
     demo: null,
     image: list
+  },
+  {
+    title: "Posture Corrector",
+    description: "A posture-monitoring application that uses OpenCV and MediaPipe to identify poor posture while you're working.",
+    learned: "Learned how devices communicate over a local network and gained experience with image processing using OpenCV.",
+    tech: ["Python", "OpenCV", "MediaPipe", "Droid Cam"],
+    github: "https://github.com/agastya-sharma2/Posture-corrector",
+    demo: null,
+    image: posture
+  },
+  {
+    title: "Word Guesser",
+    description: "An algorithm that uses information theory and entropy to efficiently guess a word chosen by the user.",
+    learned: "Developed an understanding of information theory, entropy, and mathematical functions used to make efficient predictions.",
+    tech: ["Python"],
+    github: "https://github.com/agastya-sharma2/word-guesser",
+    demo: null,
+    image: wordguesser
   }
 ];
 
 const FOCUS_AREAS = [
-  { title: "Home Assistant", desc: "Making my home actually smart by adding sophisticated automations and implementing ollama.", icon: <HouseWifi size={24} className="text-purple-400" /> },
-  { title: "Cybersecurity", desc: "Learning Linux and networking by practicing on CTF sites.", icon: <Shield size={24} className="text-blue-400" /> },
-  { title: "Python Tools", desc: "Building CLI tools to automate boring and repititive tasks that I want to avoid.", icon: <Code2 size={24} className="text-rose-400" /> }
+  { title: "Home Assistant", desc: "Making my home smarter by building automations and integrating Ollama for local AI capabilities.", icon: <HouseWifi size={24} className="text-purple-400" /> },
+  { title: "Cybersecurity", desc: "Building my Linux and networking skills by solving challenges on CTF platforms.", icon: <Shield size={24} className="text-blue-400" /> },
+  { title: "Python Tools", desc: "Building CLI tools to automate repetitive tasks and improve my workflow.", icon: <Code2 size={24} className="text-rose-400" /> }
 ];
 
 const HACKATHONS = [
   {
     event: "<hack> Cupertino 2025",
-    date: "Aprill 2025",
-    description: "Built a website to help educate people about sustaining energy.",
+    date: "April 2025",
+    description: "Built a website to educate users about sustainable energy.",
     tech: ["Python", "Streamlit"],
     awards: "Participation"
   },
   {
     event: "<hack> Cupertino 2026",
-    date: "Aprill 2026",
-    description: "Developed a web service to help plan out an athlete's pre-workout, workout, and post-workout session.",
+    date: "April 2026",
+    description: "Developed a web application that helps athletes plan their pre-workout, workout, and post-workout routines.",
     tech: ["Python", "Flask", "OpenRouter"],
     awards: "Participation"
   },
@@ -131,16 +129,14 @@ const HACKATHONS = [
 ];
 
 const AWARDS = [
-  { title: "Opportunity X", year: "2023", description: "Created a word guesser that uses information to efficiently guess a word", place: "1st Place" },
-  { title: "Synopsys Championship", year: "2026", description: "Developed a posture corrector system to help keep people's posture correct", place: "Participation" },
+  { title: "Opportunity X", year: "2023", description: "Developed an algorithm that uses information theory to efficiently guess a user's chosen word.", place: "1st Place" },
+  { title: "Synopsys Championship", year: "2026", description: "Developed a posture monitoring system that helps users maintain healthy posture while working.", place: "Participation" },
 ];
 
 const HOBBIES = [
   { name: "Basketball", icon: <Circle size={32} /> },
   { name: "Trumpet", icon: <Music size={32} /> },
-  { name: "Cross Country", icon: <Footprints size={32} /> },
-  { name: "Linux", icon: <Terminal size={32} /> },
-  { name: "CAD", icon: <Box size={32} /> },
+  { name: "Cross Country", icon: <Footprints size={32} /> }
 ];
 
 // ==========================================
@@ -279,7 +275,7 @@ const Navbar = ({ activeId }: { activeId: string }) => {
         </nav>
 
         {/* Mobile Menu Toggle */}
-        <button className="lg:hidden text-zinc-300 p-2" onClick={() => setIsOpen(!isOpen)}>
+        <button className="lg:hidden text-zinc-300 p-2 block mr-auto" onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -338,10 +334,10 @@ const Hero = () => {
             Hi, I'm <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-500">{PROFILE.name}</span>
           </h1>
           <h2 className="text-xl md:text-2xl text-zinc-300 font-medium">
-            {PROFILE.role} • {PROFILE.tagline}
+            {PROFILE.tagline}
           </h2>
           <p className="text-lg text-zinc-400 max-w-lg leading-relaxed">
-            A highschool student exploring the intersection of software development, Linux, and cybersecurity. Building things to learn how they work.
+            {PROFILE.bio}
           </p>
           <div className="flex flex-wrap gap-4 mt-4">
             <Button href="#projects" variant="primary">View Projects</Button>
@@ -349,37 +345,28 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        <motion.div 
+        {/* <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="relative mx-auto lg:ml-auto max-w-md w-full aspect-square"
         >
-          {/* <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-blue-500/20 rounded-3xl rotate-6 scale-105 blur-lg border border-white/10"></div> */}
-          {/* <div className="relative w-full h-full rounded-3xl overflow-hidden border border-white/20 bg-zinc-900 shadow-2xl">
+          <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-blue-500/20 rounded-3xl rotate-6 scale-105 blur-lg border border-white/10"></div>
+          <div className="relative w-full h-full rounded-3xl overflow-hidden border border-white/20 bg-zinc-900 shadow-2xl">
             <img 
               src={PROFILE.avatar} 
               alt={PROFILE.name} 
               className="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700 cursor-pointer"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-transparent opacity-60"></div>
-          </div> */}
-        </motion.div>
+          </div>
+        </motion.div> */}
       </div>
     </section>
   );
 };
 
-const About = () => (
-  <AnimatedSection id="about">
-    <SectionHeader title="About Me" />
-    <GlassCard className="text-lg text-zinc-300 leading-relaxed max-w-4xl">
-      <p>
-        {PROFILE.bio}
-      </p>
-    </GlassCard>
-  </AnimatedSection>
-);
+
 
 const Skills = () => (
   <AnimatedSection id="skills">
@@ -544,8 +531,7 @@ const Leadership = () => (
             <h3 className="text-3xl font-bold text-white mb-2">Head of Robotics Club</h3>
             <span className="text-purple-400 font-medium mb-4 block">Lawson Middle School • 2025 - 2026</span>
             <p className="text-zinc-300 max-w-2xl leading-relaxed">
-              Leading a team of 20+ students in designing, building, and programming robots. 
-              Teaching and working on various languages and building with LEGO EV3s with a community of 6th, 7th, and 8th graders.
+              Lead a team of more than 20 students in designing, building, and programming robots. Mentor 6th-, 7th-, and 8th-grade students in programming, robotics, and problem-solving using LEGO EV3.
             </p>
           </div>
           <div className="hidden md:block p-6 bg-white/5 rounded-full border border-white/10">
@@ -587,7 +573,7 @@ const Awards = () => (
 const BeyondCoding = () => (
   <AnimatedSection id="beyond">
     <SectionHeader title="Beyond Coding" />
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
       {HOBBIES.map((hobby, idx) => (
         <motion.div 
           key={hobby.name}
@@ -613,9 +599,9 @@ const Goals = () => (
     <SectionHeader title="Looking Forward" />
     <GlassCard className="max-w-4xl text-center mx-auto border-purple-500/20">
       <p className="text-xl text-zinc-300 leading-relaxed font-light">
-        My goal is to continue growing as a software engineer and ultimately study computer science. 
-        I want to dive deeper into artificial intelligence and security to build technology that is not 
-        only innovative but is genuinely helpful to people along with working with people and creating things that benefit all.
+        My goal is to continue growing as a software engineer and study computer science. 
+        I'm especially interested in artificial intelligence, cybersecurity, and systems programming. 
+        I hope to build technology that is both innovative and genuinely useful while collaborating with others to solve meaningful problems.
       </p>
     </GlassCard>
   </AnimatedSection>
@@ -682,7 +668,7 @@ export default function App() {
 
       <main>
         <Hero />
-        <About />
+
         <Skills />
         <Projects />
         <CurrentFocus />
