@@ -23,6 +23,7 @@ import { FaGithub, FaDiscord } from "react-icons/fa";
 import wordguesser from "./assets/wordguesser.jpg"
 import posture from "./assets/posture.png"
 import brain from "./assets/brain.png"
+import { DiPython } from 'react-icons/di';
 
 // ==========================================
 // --- DATA ---
@@ -130,6 +131,23 @@ const HACKATHONS = [
 const AWARDS = [
   { title: "Opportunity X", year: "2023", description: "Developed an algorithm that uses information theory to efficiently guess a user's chosen word.", place: "1st Place" },
   { title: "Synopsys Championship", year: "2026", description: "Developed a posture monitoring system that helps users maintain healthy posture while working.", place: "Participation" },
+];
+
+const LEADERSHIP = [
+  {
+    title: "Head of Robotics Club",
+    organization: "Lawson Middle School",
+    period: "2025 - 2026",
+    description: "Lead a team of more than 20 students in designing, building, and programming robots. Mentor 6th-, 7th-, and 8th-grade students in programming, robotics, and problem-solving using LEGO EV3.",
+    icon: <Cpu size={48} className="text-white/50" />
+  },
+  {
+    title: "Python Bootcamp",
+    organization: "Codestarters",
+    period: "August 2026",
+    description: "Taught a class of students of all age groups interested in learning the basics of python and how to get started with coding.",
+    icon: <DiPython size={48} className="text-white/50" />
+  }
 ];
 
 const HOBBIES = [
@@ -517,27 +535,33 @@ const Hackathons = () => (
 const Leadership = () => (
   <AnimatedSection id="leadership">
     <SectionHeader title="Leadership" />
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-    >
-      <GlassCard className="relative overflow-hidden group">
-        <div className="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all duration-700"></div>
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div>
-            <h3 className="text-3xl font-bold text-white mb-2">Head of Robotics Club</h3>
-            <span className="text-purple-400 font-medium mb-4 block">Lawson Middle School • 2025 - 2026</span>
-            <p className="text-zinc-300 max-w-2xl leading-relaxed">
-              Lead a team of more than 20 students in designing, building, and programming robots. Mentor 6th-, 7th-, and 8th-grade students in programming, robotics, and problem-solving using LEGO EV3.
-            </p>
-          </div>
-          <div className="hidden md:block p-6 bg-white/5 rounded-full border border-white/10">
-            <Cpu size={48} className="text-white/50" />
-          </div>
-        </div>
-      </GlassCard>
-    </motion.div>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {LEADERSHIP.map((role, idx) => (
+        <motion.div
+          key={role.title}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: idx * 0.1 }}
+        >
+          <GlassCard className="relative overflow-hidden group h-full">
+            <div className="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all duration-700"></div>
+            <div className="relative z-10 flex flex-col items-start justify-between h-full gap-6">
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-2">{role.title}</h3>
+                <span className="text-purple-400 font-medium mb-4 block">{role.organization} • {role.period}</span>
+                <p className="text-zinc-300 leading-relaxed">
+                  {role.description}
+                </p>
+              </div>
+              <div className="p-4 bg-white/5 rounded-full border border-white/10">
+                {role.icon}
+              </div>
+            </div>
+          </GlassCard>
+        </motion.div>
+      ))}
+    </div>
   </AnimatedSection>
 );
 
