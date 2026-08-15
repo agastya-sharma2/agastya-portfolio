@@ -22,7 +22,7 @@ import { FaGithub, FaDiscord } from "react-icons/fa";
 
 import wordguesser from "./assets/wordguesser.jpg"
 import posture from "./assets/posture.png"
-import list from "./assets/todolist.png"
+import brain from "./assets/brain.png"
 
 // ==========================================
 // --- DATA ---
@@ -69,13 +69,13 @@ const SKILLS = [
 
 const PROJECTS = [
     {
-    title: "Smart Todo List",
-    description: "A web task manager targeted to those who have too much to do. It helps prioritize your tasks in an efficient way.",
-    learned: "Learned how to work with JSON data, develop prioritization algorithms, and build web applications with Flask.",
-    tech: ["Python", "JSON", "Flask"],
-    github: "https://github.com/agastya-sharma2/Smart-Todo-List",
+    title: "Second Brain",
+    description: "A model based off of a students notes/materials from classes paired with a LLM to discuss topics with the context of the notes.",
+    learned: "Learned how to work with embeddings, run local AI, and build web applications with Flask.",
+    tech: ["Python", "Flask", "Embeddings", "Ollama", "SQLite"],
+    github: "https://github.com/agastya-sharma2/knowledge-brain/tree/v1",
     demo: null,
-    image: list
+    image: brain
   },
   {
     title: "Posture Corrector",
@@ -121,9 +121,9 @@ const HACKATHONS = [
   {
     event: "FireHacks",
     date: "July 2026",
-    description: "TBD",
-    tech: ["TBD"],
-    awards: "TBD"
+    description: "Created a second brain based off of a students notes/materials from their classes and linked it to an LLM so students could discuss with the context of their notes.",
+    tech: ["Python", "Flask", "Ollama", "SQLite", "Embeddings"],
+    awards: "Participation"
   }
 ];
 
@@ -339,7 +339,6 @@ const Hero = () => {
             {PROFILE.bio}
           </p>
           <div className="flex flex-wrap gap-4 mt-4">
-            <Button href="#projects" variant="primary">View Projects</Button>
             <Button href={PROFILE.github} variant="outline" icon={<FaGithub />}>GitHub</Button>
           </div>
         </motion.div>
