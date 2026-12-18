@@ -15,13 +15,13 @@ import {
   Music,
   Footprints,
   HouseWifi,
-  Circle,
+  Box,
 } from 'lucide-react';
 
 import { FaGithub, FaDiscord } from "react-icons/fa";
 
 import wordguesser from "./assets/wordguesser.jpg"
-import posture from "./assets/posture.png"
+import posture from "./assets/posture.jpg"
 import brain from "./assets/brain.png"
 import { DiPython } from 'react-icons/di';
 
@@ -60,7 +60,7 @@ const SKILLS = [
   },
   {
     category: "Frameworks & Tech",
-    items: ["Flask", "Ollama", "JSON"]
+    items: ["Flask", "Ollama", "JSON", "OpenCV"]
   },
   {
     category: "Tools & Hardware",
@@ -69,7 +69,16 @@ const SKILLS = [
 ];
 
 const PROJECTS = [
-    {
+  {
+    title: "Posture Corrector",
+    description: "A fully local, AI-powered posture awerness system",
+    learned: "How to train a model and run it locally on a Raspberry Pi.",
+    tech: ["Python", "OpenCV", "MoveNet Thunder", "Raspberry Pi", "Pi Camera 3", "Touch Display 2"],
+    github: "https://github.com/agastya-sharma2/Posture-corrector",
+    demo: null,
+    image: posture
+  },
+  {
     title: "Second Brain",
     description: "A model based off of a students notes/materials from classes paired with a LLM to discuss topics with the context of the notes.",
     learned: "Learned how to work with embeddings, run local AI, and build web applications with Flask.",
@@ -77,15 +86,6 @@ const PROJECTS = [
     github: "https://github.com/agastya-sharma2/knowledge-brain/tree/v1",
     demo: null,
     image: brain
-  },
-  {
-    title: "Posture Corrector",
-    description: "A posture-monitoring application that uses OpenCV and MediaPipe to identify poor posture while you're working.",
-    learned: "Learned how devices communicate over a local network and gained experience with image processing using OpenCV.",
-    tech: ["Python", "OpenCV", "MediaPipe", "Droid Cam"],
-    github: "https://github.com/agastya-sharma2/Posture-corrector",
-    demo: null,
-    image: posture
   },
   {
     title: "Word Guesser",
@@ -125,11 +125,19 @@ const HACKATHONS = [
     description: "Created a second brain based off of a students notes/materials from their classes and linked it to an LLM so students could discuss with the context of their notes.",
     tech: ["Python", "Flask", "Ollama", "SQLite", "Embeddings"],
     awards: "Participation"
+  },
+  {
+    event: "Artificathon 2026",
+    date: "December 2026",
+    description: "Made a fully local, AI-powered posture awerness system.",
+    tech: ["Python", "OpenCV", "MoveNet Thunder", "Raspberry Pi", "Pi Camera 3", "Touch Display 2"],
+    awards: "2nd Place!"
   }
 ];
 
 const AWARDS = [
   { title: "Opportunity X", year: "2023", description: "Developed an algorithm that uses information theory to efficiently guess a user's chosen word.", place: "1st Place" },
+  { title: "Artificathon", year: "2026", description: "Built a fully local, AI-powered posture awareness system.", place: "2nd Place" },
   { title: "Synopsys Championship", year: "2026", description: "Developed a posture monitoring system that helps users maintain healthy posture while working.", place: "Participation" },
 ];
 
@@ -151,7 +159,7 @@ const LEADERSHIP = [
 ];
 
 const HOBBIES = [
-  { name: "Basketball", icon: <Circle size={32} /> },
+  { name: "3D Printing", icon: <Box size={32} /> },
   { name: "Trumpet", icon: <Music size={32} /> },
   { name: "Cross Country", icon: <Footprints size={32} /> }
 ];
